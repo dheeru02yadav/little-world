@@ -1,0 +1,109 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-cream: #fbf3e4;
+  --color-paper: #fffaf1;
+  --color-ink: #5b3a29;
+  --color-ink-soft: #8a6a55;
+  --color-teal: #3fb0c0;
+  --color-teal-dark: #2a8794;
+  --color-sun: #ffcf4a;
+  --color-sun-dark: #d9a520;
+  --color-leaf: #7cc68a;
+  --color-leaf-dark: #4f9b5e;
+  --color-grape: #b48ce8;
+  --color-grape-dark: #8a63c4;
+  --color-coral: #ff8a80;
+  --color-coral-dark: #d9625a;
+  --color-sky: #8fd3f4;
+  --color-peach: #ffd9b8;
+  --font-display: 'Fredoka', var(--lw-script-font), 'Baloo 2', system-ui, sans-serif;
+  --font-body: 'Baloo 2', var(--lw-script-font), 'Nunito', system-ui, sans-serif;
+  --radius-blob: 2rem;
+}
+
+:root {
+  --lw-script-font: 'Baloo 2';
+  color: var(--color-ink);
+  background: var(--color-cream);
+  font-family: var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { margin: 0; overscroll-behavior: none; user-select: none; -webkit-user-select: none; }
+  button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+  img { -webkit-user-drag: none; user-select: none; }
+}
+
+/* Script-specific fonts: set on <html data-font="..."> by the i18n provider */
+html[data-font='devanagari'] { --lw-script-font: 'Baloo 2'; }
+html[data-font='bengali'] { --lw-script-font: 'Baloo Da 2'; }
+html[data-font='telugu'] { --lw-script-font: 'Baloo Tammudu 2'; }
+html[data-font='tamil'] { --lw-script-font: 'Baloo Thambi 2'; }
+html[data-font='kannada'] { --lw-script-font: 'Baloo Tamma 2'; }
+html[data-font='malayalam'] { --lw-script-font: 'Baloo Chettan 2'; }
+html[data-font='gujarati'] { --lw-script-font: 'Baloo Bhai 2'; }
+html[data-font='gurmukhi'] { --lw-script-font: 'Baloo Paaji 2'; }
+html[data-font='odia'] { --lw-script-font: 'Baloo Bhaina 2'; }
+html[data-font='arabic'] { --lw-script-font: 'Baloo Bhaijaan 2'; }
+html[data-font='cyrillic'] { --lw-script-font: 'Nunito'; }
+html[data-font='thai'] { --lw-script-font: 'Itim'; }
+html[data-font='japanese'] { --lw-script-font: 'M PLUS Rounded 1c'; }
+html[data-font='korean'] { --lw-script-font: 'Jua'; }
+html[data-font='chinese'] { --lw-script-font: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei'; }
+/* Fredoka has no glyphs outside Latin, so non-Latin headings use the script font first */
+html:not([data-font='latin']) { --font-display: var(--lw-script-font), 'Fredoka', 'Baloo 2', system-ui, sans-serif; }
+
+.font-display { font-family: var(--font-display); }
+
+/* Chunky toy button */
+.btn3d {
+  position: relative;
+  border-radius: 999px;
+  border: 3px solid rgba(91, 58, 41, 0.85);
+  box-shadow: 0 6px 0 var(--btn-shadow, rgba(91, 58, 41, 0.85)), 0 10px 18px rgba(91, 58, 41, 0.18);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.btn3d:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--btn-shadow, rgba(91, 58, 41, 0.85)), 0 3px 8px rgba(91, 58, 41, 0.18); }
+.btn3d:focus-visible, .tile:focus-visible { outline: 4px solid #3fb0c0; outline-offset: 3px; }
+
+.card {
+  background: var(--color-paper);
+  border: 3px solid rgba(91, 58, 41, 0.12);
+  border-radius: var(--radius-blob);
+  box-shadow: 0 8px 0 rgba(91, 58, 41, 0.08), 0 14px 30px rgba(91, 58, 41, 0.1);
+}
+
+.tile {
+  border-radius: 1.6rem;
+  border: 3px solid rgba(91, 58, 41, 0.75);
+  box-shadow: 0 6px 0 rgba(91, 58, 41, 0.75);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.tile:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(91, 58, 41, 0.75); }
+
+.text-outline {
+  -webkit-text-stroke: 0.06em var(--color-ink);
+  paint-order: stroke fill;
+}
+
+.sticker { filter: drop-shadow(0 0 0 #fff) drop-shadow(0 4px 6px rgba(91, 58, 41, 0.25)); }
+
+@keyframes floaty { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+@keyframes wobble { 0%, 100% { transform: rotate(-3deg) } 50% { transform: rotate(3deg) } }
+@keyframes drift { from { transform: translateX(-10vw) } to { transform: translateX(110vw) } }
+@keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(0.8) } 50% { opacity: 1; transform: scale(1.1) } }
+.anim-float { animation: floaty 3.2s ease-in-out infinite; }
+.anim-wobble { animation: wobble 2.6s ease-in-out infinite; }
+.anim-twinkle { animation: twinkle 2.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after { animation: none !important; transition: none !important; }
+
+.scroll-soft { scrollbar-width: thin; scrollbar-color: rgba(91, 58, 41, 0.25) transparent; }
+.safe-pb { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
