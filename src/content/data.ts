@@ -5,7 +5,7 @@ export type ShapeId = 'circle' | 'square' | 'triangle' | 'rectangle' | 'oval' | 
 export type Habitat = 'farm' | 'home' | 'forest' | 'grassland' | 'water' | 'ice';
 export type Group = 'mammals' | 'birds' | 'fish' | 'reptiles' | 'amphibians' | 'insects';
 
-export const img = (id: string) => `/assets/${id}.webp`;
+export const img = (id: string) => `${import.meta.env.BASE_URL}assets/${id}.webp`;
 
 export interface Animal { id: string; habitat: Habitat; group: Group; farm: boolean; color: ColorId; clearSound: boolean }
 export const ANIMALS: Animal[] = [

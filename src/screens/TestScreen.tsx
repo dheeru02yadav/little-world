@@ -329,7 +329,7 @@ function ResultView({ w, r, onRetry, onMap, onLearn }: { w: WorldId; r: { score:
       <main className="flex-1 grid place-items-center p-4">
         <motion.div className="card p-6 sm:p-8 max-w-lg w-full flex flex-col items-center gap-4 text-center" initial={{ scale: 0.5, rotate: -6 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 12 }}>
           <div className="relative">
-            <Img src="/assets/rewards/medal.webp" alt="" className="w-32 sticker anim-wobble" fallback="🏅" />
+            <Img src={`${import.meta.env.BASE_URL}assets/rewards/medal.webp`} alt="" className="w-32 sticker anim-wobble" fallback="🏅" />
           </div>
           <h2 className="font-display font-bold text-4xl">{t('ui.testComplete')}</h2>
           <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.4, type: 'spring' }}><Stars n={r.stars} size="size-14" /></motion.div>
@@ -345,7 +345,7 @@ function ResultView({ w, r, onRetry, onMap, onLearn }: { w: WorldId; r: { score:
             )}
             {r.badges.map((b) => (
               <motion.div key={b} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.9 }} className="flex flex-col items-center bg-paper rounded-3xl p-2 border-3 border-grape max-w-32">
-                <Img src="/assets/rewards/trophy.webp" alt="" className="size-20 object-contain sticker" fallback="🏆" />
+                <Img src={`${import.meta.env.BASE_URL}assets/rewards/trophy.webp`} alt="" className="size-20 object-contain sticker" fallback="🏆" />
                 <span className="text-sm font-display font-semibold">{t('ui.newBadge')}<br />{t(`badges.${b}`)}</span>
               </motion.div>
             ))}
